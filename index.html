@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>PARADISE BOWLING | KẾT QUẢ GIẢI ĐẤU 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090909;--panel:#121212;--panel2:#191919;--gold:#d8bd7a;--gold-dark:#a98c4c;--white:#f7f5ef;--muted:#a9a49a;--line:#302b20}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:Manrope,Arial,sans-serif}
+body{background:radial-gradient(ellipse at 50% -220px,rgba(216,189,122,.13),transparent 62%),var(--bg)}
+.top{height:60px;padding:0 max(18px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(216,189,122,.18);background:rgba(9,9,9,.94)}
+.brand{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.brand span{color:var(--gold)}
+.live{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#91bd8a;margin:0 8px 1px 0}
+main{width:min(1100px,calc(100% - 32px));margin:0 auto;padding:34px 0 28px}.hero{text-align:center;padding:12px 8px 28px}
+.hero-title{font-size:clamp(25px,5vw,42px);line-height:1.15;font-weight:800;letter-spacing:.025em;text-transform:uppercase;color:var(--white)}
+.hero-year{margin-top:8px;color:var(--gold);font-size:clamp(18px,3vw,25px);font-weight:800;letter-spacing:.28em}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 55px rgba(0,0,0,.3)}
+.panel-head{padding:18px 20px 14px}.heading{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.tabs{display:flex;gap:8px;padding:0 16px 15px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;scrollbar-color:var(--gold-dark) transparent;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tabs::-webkit-scrollbar{height:4px}.tabs::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:10px}
+.tab{flex:0 0 auto;border:1px solid #403a2d;background:var(--panel2);color:#d8d3c8;border-radius:8px;padding:11px 15px;font-size:11px;font-weight:800;letter-spacing:.035em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#17140e}
+.viewer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;background:#101010;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.current{min-width:0;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.open-link{flex:0 0 auto;color:var(--gold);border:1px solid var(--gold-dark);border-radius:7px;padding:8px 11px;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.frame-wrap{height:min(76vh,820px);min-height:460px;background:#fff;position:relative}iframe{width:100%;height:100%;border:0;background:#fff}
+.loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#fff;color:#555;font-size:13px;font-weight:700}.loading.show{display:flex}
+.footer{text-align:center;padding:17px 0 0;color:#8c8578;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:600px){.top{height:54px;padding:0 14px}.brand{font-size:10px;letter-spacing:.08em}.live{font-size:9px}main{width:calc(100% - 20px);padding:24px 0 20px}.hero{padding:8px 5px 22px}.panel{border-radius:13px}.panel-head{padding:15px 13px 12px}.heading{font-size:13px}.tabs{padding:0 11px 13px;gap:7px}.tab{padding:10px 12px;font-size:10px}.viewer-head{padding:11px}.current{font-size:10px}.open-link{font-size:9px;padding:8px 9px}.frame-wrap{height:72vh;min-height:430px}.footer{font-size:9px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span>PARADISE</span> BOWLING &amp; GAME</div><div class="live">LIVE RESULTS</div></header>
+<main>
+<section class="hero"><div class="hero-title">PARADISE 7TH ANNIVERSARY</div><div class="hero-year">2026</div></section>
+<section class="panel" aria-label="Kết quả giải đấu">
+<div class="panel-head"><div class="heading">KẾT QUẢ GIẢI ĐẤU</div></div>
+<nav class="tabs" id="tabs" aria-label="Danh mục kết quả"></nav>
+<div class="viewer-head"><div class="current" id="currentLabel">TỔNG QUAN</div><a class="open-link" id="openLink" href="#" target="_blank" rel="noopener">MỞ BẢNG ↗</a></div>
+<div class="frame-wrap"><div class="loading" id="loading">ĐANG TẢI DỮ LIỆU…</div><iframe id="sheetFrame" title="Kết quả Paradise Bowling" loading="eager" allowfullscreen></iframe></div>
+</section>
+<footer class="footer">PARADISE BOWLING &amp; GAME</footer>
+</main>
+<script>
+const SHEETS=[
+ {gid:"1962597181",name:"TỔNG QUAN"},
+ {gid:"20260707",name:"DANH SÁCH VĐV"},
+ {gid:"1601037765",name:"ĐƠN NGÀY 1"},
+ {gid:"1341593807",name:"ĐƠN NGÀY 2"},
+ {gid:"1583029471",name:"ĐÔI NGÀY 2"},
+ {gid:"841102896",name:"TOP 24 CHUNG KẾT"},
+ {gid:"1720140485",name:"CHUNG KẾT NGÀY 3"}
+];
+const base="https://docs.google.com/spreadsheets/d/166nWTgqgb2AU2Dl-_DQnHdKlRMLGq3LQxPMPirxl9NY";
+const tabs=document.getElementById("tabs"),frame=document.getElementById("sheetFrame"),label=document.getElementById("currentLabel"),openLink=document.getElementById("openLink"),loading=document.getElementById("loading");
+function selectSheet(index){const s=SHEETS[index];[...tabs.children].forEach((b,i)=>b.setAttribute("aria-selected",String(i===index)));label.textContent=s.name;openLink.href=base+"/edit#gid="+s.gid;loading.classList.add("show");frame.src=base+"/htmlembed?gid="+s.gid+"&widget=true&headers=false";}
+SHEETS.forEach((s,i)=>{const b=document.createElement("button");b.className="tab";b.type="button";b.textContent=s.name;b.setAttribute("aria-selected",String(i===0));b.addEventListener("click",()=>selectSheet(i));tabs.appendChild(b);});
+frame.addEventListener("load",()=>loading.classList.remove("show"));selectSheet(0);
+</script>
+</body></html>
