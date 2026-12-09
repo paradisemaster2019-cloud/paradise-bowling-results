@@ -41,7 +41,7 @@ main{width:min(1100px,calc(100% - 32px));margin:0 auto;padding:34px 0 28px}.hero
 <div class="panel-head"><div class="heading">KẾT QUẢ GIẢI ĐẤU</div></div>
 <nav class="tabs" id="tabs" aria-label="Danh mục kết quả"></nav>
 <div class="viewer-head"><div class="current" id="currentLabel">DANH SÁCH VĐV</div><a class="open-link" id="openLink" href="#" target="_blank" rel="noopener">MỞ BẢNG ↗</a></div>
-<div class="zoom-bar" aria-label="Điều chỉnh kích thước bảng"><button class="zoom-btn" id="zoomOut" type="button" aria-label="Thu nhỏ">−</button><span class="zoom-value" id="zoomValue">100%</span><button class="zoom-btn" id="zoomIn" type="button" aria-label="Phóng to">+</button><button class="zoom-btn" id="zoomReset" type="button" aria-label="Đặt lại" style="font-size:12px;padding:0 10px">100%</button></div><div class="frame-wrap" id="frameWrap"><div class="loading" id="loading">ĐANG TẢI DỮ LIỆU…</div><iframe id="sheetFrame" title="Kết quả Paradise Bowling" loading="eager" allowfullscreen></iframe></div>
+<div class="frame-wrap" id="frameWrap"><div class="loading" id="loading">ĐANG TẢI DỮ LIỆU…</div><iframe id="sheetFrame" title="Kết quả Paradise Bowling" loading="eager" allowfullscreen></iframe></div>
 </section>
 <footer class="footer">PARADISE BOWLING &amp; GAME</footer>
 </main>
@@ -56,11 +56,6 @@ const SHEETS=[
 ];
 const base="https://docs.google.com/spreadsheets/d/166nWTgqgb2AU2Dl-_DQnHdKlRMLGq3LQxPMPirxl9NY";
 const tabs=document.getElementById("tabs"),frame=document.getElementById("sheetFrame"),label=document.getElementById("currentLabel"),openLink=document.getElementById("openLink"),loading=document.getElementById("loading"),zoomValue=document.getElementById("zoomValue");
-let sheetZoom=1;
-function setSheetZoom(value){sheetZoom=Math.max(.7,Math.min(1.8,Math.round(value*10)/10));frame.style.transform="scale("+sheetZoom+")";zoomValue.textContent=Math.round(sheetZoom*100)+"%";}
-document.getElementById("zoomIn").addEventListener("click",()=>setSheetZoom(sheetZoom+.1));
-document.getElementById("zoomOut").addEventListener("click",()=>setSheetZoom(sheetZoom-.1));
-document.getElementById("zoomReset").addEventListener("click",()=>setSheetZoom(1));
 function selectSheet(index){const s=SHEETS[index];[...tabs.children].forEach((b,i)=>b.setAttribute("aria-selected",String(i===index)));label.textContent=s.name;openLink.href=base+"/edit#gid="+s.gid;loading.classList.add("show");frame.src=base+"/htmlembed?gid="+s.gid+"&widget=true&headers=false";}
 SHEETS.forEach((s,i)=>{const b=document.createElement("button");b.className="tab";b.type="button";b.textContent=s.name;b.setAttribute("aria-selected",String(i===0));b.addEventListener("click",()=>selectSheet(i));tabs.appendChild(b);});
 frame.addEventListener("load",()=>loading.classList.remove("show"));selectSheet(0);
